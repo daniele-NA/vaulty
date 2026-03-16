@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.crescenzi.client">
+
+    <!-- This is a Permission declared into server Service -->
+    <uses-permission android:name="com.crescenzi.permission.ACCESS"/>
+
+
+    <!-- The app can communicate with this package -->
+    <queries>
+        <package android:name="com.crescenzi.server" />
+    </queries>
+
+
+    <application
+        android:label="Vaulty Client"
+        android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter></activity>
+    </application>
+
+</manifest>

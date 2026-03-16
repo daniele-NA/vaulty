@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.crescenzi.server">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- We declare a custom permission -->
+    <permission
+        android:name="com.crescenzi.permission.ACCESS"
+        android:protectionLevel="normal" />
+
+    <application
+        android:label="Vaulty Server"
+        android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter></activity>
+
+
+        <!-- VaultyService with a custom pre-declared permission -->
+        <service
+            android:name=".VaultyService"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="com.crescenzi.permission.ACCESS">
+
+            <intent-filter>
+                <action android:name="com.crescenzi.server.MyService" />
+            </intent-filter>
+
+        </service>
+
+
+    </application>
+
+</manifest>
